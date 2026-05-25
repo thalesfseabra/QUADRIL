@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta Rápida - Quadril</title>
+<style>
+:root{
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --text:#1f2933;
+  --muted:#667085;
+  --primary:#3f5f73;
+  --primary-dark:#2f4858;
+  --primary-soft:#e7eef2;
+  --border:#cfd8df;
+  --border-strong:#9fb0ba;
+  --danger:#9f1239;
+  --success:#047857;
+  --shadow:0 8px 20px rgba(31,41,51,.07);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(180deg,#f8fafb 0%,var(--bg) 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  background:linear-gradient(135deg,#2f4858 0%,#3f5f73 58%,#587489 100%);
+  color:#fff;
+  padding:24px 18px 22px;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  box-shadow:0 8px 22px rgba(47,72,88,.22);
+}
+header h1{
+  margin:0;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+main{max-width:1040px;margin:20px auto 44px;padding:0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+.card{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-top:4px solid var(--primary);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+h2{
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:13px;
+  margin:0 0 14px;
+  color:#fff;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.065em;
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+  padding:10px 12px;
+  border-radius:9px;
+  border:1px solid rgba(255,255,255,.12);
+}
+h3{
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:12px;
+  margin:12px 0 9px;
+  color:#263845;
+  font-weight:400;
+  text-transform:uppercase;
+  letter-spacing:.045em;
+  background:#eef3f6;
+  padding:9px 10px;
+  border-radius:8px;
+  border:1px solid #d7e0e6;
+  border-left:4px solid var(--primary);
+}
+.buttons{display:flex;flex-direction:column;gap:8px}
+button.option{
+  width:100%;
+  text-align:left;
+  border:1px solid #d2dce3;
+  background:#ffffff;
+  border-radius:9px;
+  padding:10px 12px;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:13px;
+  font-weight:400;
+  text-transform:none;
+  letter-spacing:.01em;
+  color:#273745;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(31,41,51,.04);
+  transition:background .12s ease,border-color .12s ease,box-shadow .12s ease,transform .08s ease;
+}
+button.option:hover{
+  background:#f7fafb;
+  border-color:var(--border-strong);
+  transform:translateY(-1px);
+  box-shadow:0 3px 8px rgba(31,41,51,.07);
+}
+button.option.selected{
+  background:var(--primary-soft)!important;
+  border-color:var(--primary)!important;
+  color:var(--primary-dark)!important;
+  font-weight:500;
+  box-shadow:0 0 0 2px rgba(63,95,115,.12)!important;
+}
+label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0 5px;
+  font-weight:700;
+}
+textarea,input{
+  width:100%;
+  border:1px solid #d2dce3;
+  border-radius:9px;
+  padding:10px 11px;
+  font-size:14px;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:#fff;
+  color:var(--text);
+  box-shadow:inset 0 1px 2px rgba(31,41,51,.035);
+}
+textarea:focus,input:focus,button:focus{
+  outline:none;
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(63,95,115,.14);
+}
+textarea{min-height:72px;resize:vertical;line-height:1.42}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sub{
+  background:#fbfcfd;
+  border:1px solid #d6e0e6;
+  border-radius:12px;
+  padding:12px;
+  margin:11px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9);
+}
+#evolucao{min-height:410px;background:#fcfdfd}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{
+  border:1px solid transparent;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  box-shadow:0 2px 7px rgba(31,41,51,.08);
+}
+.primary{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff}
+.secondary{background:#eef2f4;color:#263845;border-color:#d2dce3}
+.danger{background:#fff1f2;color:var(--danger);border-color:#fecdd3}
+.status{font-size:13px;color:var(--success);margin-top:8px;min-height:18px}
+@media(max-width:780px){
+  .grid{grid-template-columns:1fr}
+  .field-row{grid-template-columns:1fr}
+  header h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><h1>Quadril</h1></header>
+
+<main><div class="grid">
+
+<section class="card full" data-group="queixa">
+  <h2>Queixa(s)</h2>
+  <div class="buttons">
+    <button class="option" data-text="dor">Dor</button>
+    <button class="option" data-text="limitação funcional">Limitação funcional</button>
+    <button class="option" data-text="rigidez">Rigidez</button>
+    <button class="option" data-text="claudicação">Claudicação</button>
+    <button class="option" data-text="ressalto/estalido">Ressalto/estalido</button>
+    <button class="option" data-text="fraqueza">Fraqueza</button>
+  </div>
+  <label>Observação da queixa</label>
+  <textarea id="obsQueixa" placeholder="Sugestões: queixa(s) referida(s) pelo paciente; dor predominante; rigidez; claudicação; estalo/ressalto; relação com esporte/trabalho; dificuldade para sentar, levantar ou caminhar."></textarea>
+</section>
+
+<section class="card full">
+  <h2>Tempo de evolução</h2>
+  <label>Tempo de evolução</label>
+  <textarea id="tempoEvolucao" placeholder="Ex.: há 10 dias; há 2 meses; há 1 ano; dor recorrente há anos com piora há 1 semana; episódio atual desde ontem."></textarea>
+</section>
+
+<section class="card" data-group="lado">
+  <h2>Lado</h2>
+  <div class="buttons">
+    <button class="option" data-text="quadril direito">Quadril direito</button>
+    <button class="option" data-text="quadril esquerdo">Quadril esquerdo</button>
+    <button class="option" data-text="bilateral">Bilateral</button>
+  </div>
+  <label>Detalhe livre</label>
+  <textarea id="obsLado" placeholder="Sugestões: lado dominante; dor bilateral com predomínio à direita/esquerda; comparação com contralateral; dor referida para joelho."></textarea>
+</section>
+
+<section class="card" data-group="inicio">
+  <h2>Início</h2>
+  <div class="buttons">
+    <button class="option" data-text="insidioso">Insidioso</button>
+    <button class="option" data-text="súbito">Súbito</button>
+    <button class="option" data-text="após trauma/queda">Após trauma/queda</button>
+    <button class="option" data-text="após esforço físico">Após esforço físico</button>
+    <button class="option" data-text="sem causa aparente">Sem causa aparente</button>
+  </div>
+  <label>Detalhe livre</label>
+  <textarea id="obsInicio" placeholder="Sugestões: após corrida; após futebol; após musculação; após caminhada longa; após queda; após movimento de rotação; piora progressiva."></textarea>
+</section>
+
+<section class="card">
+  <h2>Localização</h2>
+  <label>Campo livre</label>
+  <textarea id="obsLocal" placeholder="Sugestões: virilha; região anterior do quadril; região lateral/trocantérica; região glútea/posterior; sacroilíaca; coxa anterior; dor irradiada para joelho; dor lombar associada."></textarea>
+</section>
+
+<section class="card" data-group="irrad">
+  <h2>Irradiação</h2>
+  <div class="buttons">
+    <button class="option" data-text="sem irradiação">Sem irradiação</button>
+    <button class="option" data-text="irradiação para coxa">Irradiação para coxa</button>
+    <button class="option" data-text="irradiação para joelho">Irradiação para joelho</button>
+    <button class="option" data-text="irradiação para perna/pé">Irradiação para perna/pé</button>
+    <button class="option" data-text="irradiação para região glútea">Irradiação para região glútea</button>
+  </div>
+  <label>Detalhe da irradiação</label>
+  <textarea id="obsIrrad" placeholder="Sugestões: trajeto da dor; face anterior/lateral/posterior da coxa; joelho; perna; pé; relação com lombalgia; parestesias associadas."></textarea>
+</section>
+
+<section class="card" data-group="tipo">
+  <h2>Tipo de dor</h2>
+  <div class="buttons">
+    <button class="option" data-text="dor mecânica">Mecânica</button>
+    <button class="option" data-text="dor inflamatória">Inflamatória</button>
+    <button class="option" data-text="dor em pontada/fisgada">Pontada/fisgada</button>
+    <button class="option" data-text="dor pontual">Pontual</button>
+    <button class="option" data-text="dor profunda/peso/cansaço">Profunda/peso/cansaço</button>
+    <button class="option" data-text="dor espalhada/mal localizada">Espalhada/mal localizada</button>
+  </div>
+  <label>Detalhe / intensidade</label>
+  <textarea id="obsTipo" placeholder="Sugestões: EVA 7/10; dor aos esforços; dor em repouso; dor noturna; rigidez matinal; dor contínua; dor em crises; padrão mecânico ou inflamatório."></textarea>
+</section>
+
+<section class="card">
+  <h2>Fatores de piora</h2>
+  <label>Campo livre</label>
+  <textarea id="obsPiora" placeholder="Sugestões: caminhar; correr; subir/descer escadas; levantar da cadeira; agachar; cruzar as pernas; entrar/sair do carro; calçar sapatos; deitar sobre o lado; atividade física; repouso prolongado."></textarea>
+</section>
+
+<section class="card">
+  <h2>Fatores de melhora</h2>
+  <label>Campo livre</label>
+  <textarea id="obsMelhora" placeholder="Sugestões: repouso; evitar carga; gelo; compressas quentes; anti-inflamatório; analgésico; fisioterapia; alongamento; fortalecimento; infiltração/bloqueio prévio."></textarea>
+</section>
+
+<section class="card">
+  <h2>Limitações funcionais</h2>
+  <label>Campo livre</label>
+  <textarea id="obsLimitacoes" placeholder="Sugestões: caminhar moderadas distâncias; subir/descer escadas; levantar da cadeira; sentar por tempo prolongado; agachar; calçar sapatos; entrar/sair do carro; praticar esporte; trabalho; sono."></textarea>
+</section>
+
+<section class="card" data-group="neuroRef">
+  <h2>Sintomas neurológicos referidos</h2>
+  <div class="buttons">
+    <button class="option" data-text="formigamento">Formigamento</button>
+    <button class="option" data-text="dormência">Dormência</button>
+    <button class="option" data-text="queimação">Queimação</button>
+    <button class="option" data-text="perda de força">Perda de força</button>
+  </div>
+  <label>Detalhe neurológico referido</label>
+  <textarea id="obsNeuroRef" placeholder="Sugestões: irradiação para perna/pé; sintomas lombares associados; alteração sensitiva; território dos sintomas; lado acometido; claudicação neurogênica."></textarea>
+</section>
+
+<section class="card full">
+  <h2>Antecedentes</h2>
+  <div class="field-row">
+    <div><label>Alergias</label><input id="alergias" placeholder="Ex.: nega; dipirona; AINEs; penicilina"></div>
+    <div><label>Comorbidades</label><input id="comorb" placeholder="Ex.: HAS; DM; tireoidopatia; reumatismo; osteoporose; nega"></div>
+  </div>
+  <div class="field-row">
+    <div><label>Medicações em uso</label><input id="meds" placeholder="Ex.: losartana; metformina; anticoagulante; corticoide; nega"></div>
+    <div><label>Cirurgias prévias</label><input id="cir" placeholder="Ex.: artroscopia; prótese de quadril; cirurgia lombar; nega"></div>
+  </div>
+  <label>Tratamentos prévios</label>
+  <textarea id="trat" placeholder="Sugestões: medicação; fisioterapia; RPG; pilates; musculação; acupuntura; bloqueio/infiltração; cirurgia; resposta ao tratamento."></textarea>
+</section>
+
+<section class="card full">
+  <h2>Exame físico rápido</h2>
+
+  <div class="sub">
+    <h3>(A) Inspeção / marcha / alinhamento</h3>
+    <label>Inspeção</label>
+    <textarea id="obsInsp" placeholder="Sugestões: atitude antálgica; assimetria pélvica; hipotrofia muscular; cicatriz prévia; deformidade; encurtamento aparente; sinais flogísticos; avaliação em ortostatismo."></textarea>
+    <label>Marcha</label>
+    <textarea id="obsMarcha" placeholder="Sugestões: marcha normal; antálgica; claudicante; Trendelenburg; marcha com auxílio; dificuldade para apoio; base alargada."></textarea>
+    <label>Alinhamento / membros inferiores</label>
+    <textarea id="obsAlinhamento" placeholder="Sugestões: alinhamento preservado; discrepância aparente/real dos MMII; obliquidade pélvica; rotação externa do membro; limitação de apoio."></textarea>
+  </div>
+
+  <div class="sub">
+    <h3>(B) Palpação dolorosa</h3>
+    <label>Campo livre</label>
+    <textarea id="obsPalp" placeholder="Sugestões: região inguinal; trocânter maior; glúteo médio; piriforme; sacroilíaca; sínfise púbica; adutores; flexores do quadril; TFL/trato iliotibial; pontos-gatilho."></textarea>
+  </div>
+
+  <div class="sub">
+    <h3>(C) Mobilidade</h3>
+    <label>Campo livre</label>
+    <textarea id="obsMob" placeholder="Sugestões: flexão; extensão; abdução; adução; rotação interna; rotação externa; limitação dolorosa; rigidez; dor terminal; comparação com contralateral."></textarea>
+  </div>
+
+  <div class="sub">
+    <h3>(E) Testes especiais</h3>
+
+    <div class="sub" data-group="testesIntra">
+      <h3>Intra-articular / impacto femoroacetabular</h3>
+      <div class="buttons">
+        <button class="option" data-text="FADIR">FADIR</button>
+        <button class="option" data-text="FABER/Fabere">FABER/Fabere</button>
+        <button class="option" data-text="Log Roll Test">Log Roll Test</button>
+        <button class="option" data-text="Stinchfield">Stinchfield</button>
+      </div>
+      <label>Observação intra-articular</label>
+      <textarea id="obsTestesIntra" placeholder="Sugestões: positivo/negativo; dor inguinal; limitação de rotação interna; impacto femoroacetabular; dor profunda; comparação com contralateral."></textarea>
+    </div>
+
+    <div class="sub" data-group="testesAbdutores">
+      <h3>Abdutores / lateral do quadril</h3>
+      <div class="buttons">
+        <button class="option" data-text="Trendelenburg">Trendelenburg</button>
+        <button class="option" data-text="Ober">Ober</button>
+        <button class="option" data-text="Resisted External Derotation Test">Resisted External Derotation Test</button>
+        <button class="option" data-text="Palpação do trocânter maior">Palpação do trocânter maior</button>
+      </div>
+      <label>Observação abdutores/lateral</label>
+      <textarea id="obsTestesAbdutores" placeholder="Sugestões: dor trocantérica; fraqueza de glúteo médio; síndrome dolorosa trocantérica; trato iliotibial; ressalto lateral; claudicação."></textarea>
+    </div>
+
+    <div class="sub" data-group="testesFlexoresAdutores">
+      <h3>Flexores / adutores / pubalgia</h3>
+      <div class="buttons">
+        <button class="option" data-text="Teste de Thomas">Teste de Thomas</button>
+        <button class="option" data-text="Teste do Psoas">Teste do Psoas</button>
+        <button class="option" data-text="Teste de Ludloff">Teste de Ludloff</button>
+        <button class="option" data-text="Squeeze Test">Squeeze Test</button>
+      </div>
+      <label>Observação flexores/adutores</label>
+      <textarea id="obsTestesFlexoresAdutores" placeholder="Sugestões: dor em iliopsoas; encurtamento de flexores; dor em adutores; pubalgia; dor à contração resistida; dor na sínfise púbica."></textarea>
+    </div>
+
+    <div class="sub" data-group="testesSacroiliacaLombar">
+      <h3>Sacroilíaca / diferencial lombar</h3>
+      <div class="buttons">
+        <button class="option" data-text="Gaenslen">Gaenslen</button>
+        <button class="option" data-text="Thigh Thrust">Thigh Thrust</button>
+        <button class="option" data-text="Compressão/distração pélvica">Compressão/distração pélvica</button>
+        <button class="option" data-text="Lasègue">Lasègue</button>
+      </div>
+      <label>Observação sacroilíaca/lombar</label>
+      <textarea id="obsTestesSacroiliacaLombar" placeholder="Sugestões: dor em sulco sacroilíaco; dor glútea; radiculopatia; diferenciação com coluna lombar; Lasègue positivo/negativo; testes sacroilíacos."></textarea>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>(F) Exame neurológico</h3>
+    <label>Campo livre</label>
+    <textarea id="obsNeuro" placeholder="Sugestões: força motora MRC 1 a 5; força preservada; força alterada; sensibilidade preservada; sensibilidade alterada; reflexo patelar/aquileu; alteração em dermátomo; sintomas lombares associados."></textarea>
+  </div>
+
+  <div class="sub" data-group="vascular">
+    <h3>(G) Vascular / TVP</h3>
+    <div class="buttons">
+      <button class="option" data-text="pulsos presentes">Pulsos presentes</button>
+      <button class="option" data-text="enchimento capilar periférico preservado">Enchimento capilar periférico preservado</button>
+      <button class="option" data-text="sem sinais clínicos de TVP">Sem sinais de TVP</button>
+    </div>
+    <label>Observação</label>
+    <textarea id="obsVasc" placeholder="Sugestões: pulsos pedioso/tibial posterior; perfusão distal; edema; empastamento de panturrilha; dor à palpação de panturrilha; sinais de TVP."></textarea>
+  </div>
+</section>
+
+<section class="card full">
+  <h2>Exames / hipótese / conduta</h2>
+  <label>Exames complementares já realizados</label>
+  <textarea id="examesRealizados" placeholder="Sugestões: RX bacia AP; RX quadril AP/perfil; falso perfil de Lequesne; Dunn; RM quadril; TC; USG; RX coluna lombar; data e principais achados."></textarea>
+  <label>Hipótese diagnóstica</label>
+  <textarea id="hd" placeholder="Sugestões: coxalgia; impacto femoroacetabular; lesão labral; coxartrose; síndrome dolorosa trocantérica; tendinopatia glútea; bursite trocantérica; pubalgia; tendinopatia de iliopsoas; disfunção sacroilíaca; dor referida lombar."></textarea>
+  <label>Conduta</label>
+  <textarea id="conduta" placeholder="Sugestões: orientações; analgesia; AINE se indicado; fisioterapia com analgesia, ganho de mobilidade, fortalecimento de glúteos/core, controle neuromuscular e retorno funcional; exames a solicitar; infiltração; retorno; sinais de alerta."></textarea>
+</section>
+
+<section class="card full">
+  <h2>Evolução gerada</h2>
+  <textarea id="evolucao" placeholder="Clique em Gerar evolução."></textarea>
+  <div class="actions">
+    <button class="btn primary" onclick="gerarEvolucao()">Gerar evolução</button>
+    <button class="btn secondary" onclick="copiarEvolucao()">Copiar</button>
+    <button class="btn danger" onclick="limparTudo()">Limpar</button>
+  </div>
+  <div id="status" class="status"></div>
+</section>
+
+</div></main>
+
+<script>
+function marcarBotao(b){b.classList.toggle('selected')}
+document.addEventListener('click',e=>{const b=e.target.closest('button.option');if(b)marcarBotao(b)})
+function v(id){const e=document.getElementById(id);return e?e.value.trim():''}
+function sel(g){let a=[];document.querySelectorAll('[data-group="'+g+'"]').forEach(c=>c.querySelectorAll('button.option.selected').forEach(b=>a.push(b.dataset.text)));return a}
+function join(a){a=(a||[]).filter(Boolean);if(a.length<2)return a[0]||'';if(a.length===2)return a.join(' e ');return a.slice(0,-1).join(', ')+' e '+a[a.length-1]}
+function sec(t,b){return b&&b.trim()?t+'\n'+b.trim():''}
+function linha(label, items, obs){let p=[];if(items&&items.length)p.push(join(items));if(obs)p.push(obs);return p.length?label+p.join('; ')+'.':''}
+function bullet(label, items, obs){let p=[];if(items&&items.length)p.push(join(items));if(obs)p.push(obs);return p.length?'- '+label+': '+p.join('; ')+'.':''}
+
+function gerarEvolucao(){
+  let an=[], p='Paciente refere '+(sel('queixa').length?join(sel('queixa')):'queixa no quadril');
+  if(v('tempoEvolucao'))p+=' '+v('tempoEvolucao');
+  if(sel('lado').length)p+=', acometendo '+join(sel('lado'));
+  if(sel('inicio').length)p+=', de início '+join(sel('inicio'));
+  if(sel('irrad').length)p+=', com '+join(sel('irrad'));
+  if(sel('tipo').length)p+=', tipo '+join(sel('tipo'));
+  p+='.';
+  let obs=[v('obsQueixa'),v('obsLado'),v('obsInicio'),v('obsLocal'),v('obsIrrad'),v('obsTipo')].filter(Boolean);
+  if(obs.length)p+=' '+join(obs)+'.';
+  an.push(p);
+  if(v('obsPiora'))an.push('Piora com: '+v('obsPiora')+'.');
+  if(v('obsMelhora'))an.push('Melhora com: '+v('obsMelhora')+'.');
+  if(v('obsLimitacoes'))an.push('Limitações funcionais: '+v('obsLimitacoes')+'.');
+  let neuroRef=linha('Sintomas neurológicos referidos: ',sel('neuroRef'),v('obsNeuroRef')); if(neuroRef)an.push(neuroRef);
+
+  let ant=[];
+  if(v('alergias'))ant.push('Alergias: '+v('alergias')+'.');
+  if(v('comorb'))ant.push('Comorbidades: '+v('comorb')+'.');
+  if(v('meds'))ant.push('Medicações em uso: '+v('meds')+'.');
+  if(v('cir'))ant.push('Cirurgias prévias: '+v('cir')+'.');
+  if(v('trat'))ant.push('Tratamentos prévios: '+v('trat')+'.');
+
+  let ex=[];
+  if(v('obsInsp')||v('obsMarcha')||v('obsAlinhamento'))ex.push('- (A) Inspeção/marcha/alinhamento: '+[v('obsInsp'),v('obsMarcha'),v('obsAlinhamento')].filter(Boolean).join('; ')+'.');
+  if(v('obsPalp'))ex.push('- (B) Palpação dolorosa: '+v('obsPalp')+'.');
+  if(v('obsMob'))ex.push('- (C) Mobilidade: '+v('obsMob')+'.');
+
+  let testes=[];
+  let t1=bullet('Intra-articular/impacto femoroacetabular',sel('testesIntra'),v('obsTestesIntra')); if(t1)testes.push(t1);
+  let t2=bullet('Abdutores/lateral do quadril',sel('testesAbdutores'),v('obsTestesAbdutores')); if(t2)testes.push(t2);
+  let t3=bullet('Flexores/adutores/pubalgia',sel('testesFlexoresAdutores'),v('obsTestesFlexoresAdutores')); if(t3)testes.push(t3);
+  let t4=bullet('Sacroilíaca/diferencial lombar',sel('testesSacroiliacaLombar'),v('obsTestesSacroiliacaLombar')); if(t4)testes.push(t4);
+  if(testes.length)ex.push('- (E) Testes especiais:\n'+testes.join('\n'));
+
+  if(v('obsNeuro'))ex.push('- (F) Exame neurológico: '+v('obsNeuro')+'.');
+  let vascular=bullet('(G) Vascular/TVP',sel('vascular'),v('obsVasc')); if(vascular)ex.push(vascular);
+
+  let partes=[];
+  if(an.length)partes.push(sec('ANAMNESE',an.join('\n')));
+  if(ant.length)partes.push(sec('ANTECEDENTES',ant.join('\n')));
+  if(ex.length)partes.push(sec('EXAME FÍSICO',ex.join('\n')));
+  if(v('examesRealizados'))partes.push(sec('EXAMES COMPLEMENTARES JÁ REALIZADOS',v('examesRealizados')));
+  if(v('hd'))partes.push(sec('HIPÓTESE DIAGNÓSTICA',v('hd')));
+  if(v('conduta'))partes.push(sec('CONDUTA',v('conduta')));
+
+  let txt=partes.join('\n\n');
+  document.getElementById('evolucao').value=txt||'Selecione ou preencha algum item para gerar a evolução.';
+  document.getElementById('status').textContent=txt?'Evolução gerada. Revise e copie.':'Nenhum item selecionado/preenchido.';
+}
+function copiarEvolucao(){
+  let t=document.getElementById('evolucao');
+  if(!t.value.trim()){document.getElementById('status').textContent='Gere a evolução antes de copiar.';return}
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(t.value).then(()=>document.getElementById('status').textContent='Texto copiado.');
+  }else{
+    t.focus();t.select();document.execCommand('copy');document.getElementById('status').textContent='Texto selecionado/copiado.';
+  }
+}
+function limparTudo(){
+  document.querySelectorAll('button.option.selected').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('input,textarea').forEach(e=>e.value='');
+  document.getElementById('status').textContent='Campos limpos.';
+}
+</script>
+</body>
+</html>
